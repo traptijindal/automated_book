@@ -55,9 +55,10 @@ def rl_reward(current_text, human_feedback):
 def ai_writer(chapter_text, instructions="Spin this text as a modern YA novel."):
     url = "https://openrouter.ai/api/v1/chat/completions"
     headers = {
-        "Authorization": f"Bearer {OPENROUTER_API_KEY}",
-        "Content-Type": "application/json"
-    }
+    "Authorization": f"Bearer {OPENROUTER_API_KEY}",
+    "Content-Type": "application/json"
+}
+
     payload = {
         "model": "mistralai/mistral-7b-instruct",  # You can change this to another model if needed
         "messages": [
@@ -79,9 +80,10 @@ def ai_writer(chapter_text, instructions="Spin this text as a modern YA novel.")
 def ai_reviewer(spun_text):
     url = "https://openrouter.ai/api/v1/chat/completions"
     headers = {
-        "Authorization": f"Bearer {OPENROUTER_API_KEY}",
-        "Content-Type": "application/json"
-    }
+    "Authorization": f"Bearer {OPENROUTER_API_KEY}",
+    "Content-Type": "application/json"
+}
+
     payload = {
         "model": "mistralai/mistral-7b-instruct",
         "messages": [
@@ -159,6 +161,5 @@ async def main(url):
     print("-"*60)
 
 if __name__ == "__main__":
-    url = "https://en.wikisource.org/wiki/The_Gates_of_Morning/Book_1/Chapter_1."
+    url = "https://en.wikisource.org/wiki/The_Gates_of_Morning/Book_1/Chapter_1"
     asyncio.run(main(url))
-
