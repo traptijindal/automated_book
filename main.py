@@ -125,6 +125,30 @@ def get_voice_input():
     except Exception as e:
         print("Sorry, could not recognize your voice.")
         return ""
+    
+    # --- AI Question Answering ---
+def answer_question(question, context_text):
+    url = "https://openrouter.ai/api/v1/chat/completions"
+    headers = {
+        "Authorization": f"Bearer {OPENROUTER_API_KEY}",
+        "Content-Type": "application/json"
+    }
+    payload = {
+        "model": "mistralai/mistral-7b-instruct",  # Use other models like Claude or GPT if preferred
+        "messages": [
+            {"role": "system", "content": "You are an assistant that answers questions based only on the provided context."},
+            {"role": "user", "content": f"Context:\n{context_text}\n\nQuestion:\n{question}"}
+        ],
+        "max_tokens": 1000
+    }
+
+    response = requests.post(url, headers=headers, json=payload)
+
+    if response.status_code == 200:
+        return response.json()['choices'][0]['message']['content'].strip()
+    else:
+        return f"Error: {response.status_code} - {response.text}"
+
 
 # --- Main Automation Sequence ---
 async def main(url):
@@ -159,6 +183,17 @@ async def main(url):
     print("\n📚 Version Search Results:\n" + "-"*60)
     print(results)
     print("-"*60)
+
+        # 6. Ask a question about the chapter
+    print("\n❓ Ask a question about the chapter (or press Enter to skip):")
+    user_question = get_voice_input() or input("Type your question here: ")
+
+    if user_question.strip():
+        answer = answer_question(user_question, reviewed_text)
+        print("\n🤖 Answer to your question:\n" + "-"*60)
+        print(answer)
+        print("-"*60)
+
 
 if __name__ == "__main__":
     url = "https://en.wikisource.org/wiki/The_Gates_of_Morning/Book_1/Chapter_1"
